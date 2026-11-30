@@ -85,7 +85,7 @@ export default function App() {
       );
 
       if (isDuplicate && incomingProject.toLowerCase() !== 'unknown') {
-        setError(`Laporan untuk proyek "${incomingProject}" sudah pernah dianalisis sebelumnya. Hindari duplikasi agar tidak mempengaruhi analisis kerja.`);
+        setError(`Laporan untuk proyek "${incomingProject}" sudah pernah dianalisis sebelumnya.`);
         setLoading(false);
         return;
       }

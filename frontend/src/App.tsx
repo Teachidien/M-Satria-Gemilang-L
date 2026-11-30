@@ -222,8 +222,8 @@ ${result.blockers.map((i) => `- [!] ${i}`).join('\n') || '_Tidak ada_'}`;
 
         <div style={{ display: 'flex', gap: '28px', fontSize: '14px', fontWeight: 500 }}>
           <span style={{ color: '#0f172a', borderBottom: '2px solid #0f172a', paddingBottom: '18px', cursor: 'pointer' }}>Analisis</span>
-          <span style={{ color: '#64748b', cursor: 'pointer' }}>Database SQLite</span>
-          <span style={{ color: '#64748b', cursor: 'pointer' }}>Docker Ready</span>
+          <span style={{ color: '#64748b', cursor: 'pointer' }}>Arsip</span>
+          <span style={{ color: '#64748b', cursor: 'pointer' }}>Pengaturan</span>
         </div>
 
         <div style={{ width: '32px', height: '32px', borderRadius: '50%', backgroundColor: '#0f172a', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px' }}>

@@ -223,13 +223,17 @@ async def call_llm(report_text: str) -> dict:
             detail="LLM returned an invalid response format."
         )
 
-# Save result to SQLite
-def save_report_to_db(report_id: str, project: str, raw_text: str, result: dict):
+# Save result to SQLite (Using project as unique key to prevent duplication)
+def save_report_to_db(project: str, raw_text: str, result: dict):
     try:
         conn = sqlite3.connect(DB_FILE)
         cursor = conn.cursor()
+        # Clean existing record for the same project so it updates rather than duplicates
+        cursor.execute("DELETE FROM reports WHERE LOWER(TRIM(project)) = LOWER(TRIM(?))", (project,))
+        import time
+        report_id = str(int(time.time() * 1000))
         cursor.execute("""
-            INSERT OR REPLACE INTO reports (id, project, report_text, completed, in_progress, pending, blockers)
+            INSERT INTO reports (id, project, report_text, completed, in_progress, pending, blockers)
             VALUES (?, ?, ?, ?, ?, ?, ?)
         """, (
             report_id,
@@ -263,10 +267,8 @@ async def analyze_report(request: AnalyzeRequest):
         pending_list = list(result.get("pending", []))
         blockers_list = list(result.get("blockers", []))
 
-        # Simpan ke database permanen SQLite
-        import time
+        # Simpan ke database permanen SQLite (dengan proteksi duplikasi)
         save_report_to_db(
-            str(int(time.time() * 1000)),
             project_name,
             request.report_text,
             result

@@ -161,16 +161,26 @@ export default function App() {
     setError(null);
   };
 
-  const handleClearHistory = () => {
+  const handleClearHistory = async () => {
     if (window.confirm('Apakah Anda yakin ingin menghapus seluruh riwayat analisis?')) {
       setHistory([]);
       localStorage.removeItem(STORAGE_KEY);
       setError(null);
+      try {
+        await fetch('http://localhost:8000/api/reports', { method: 'DELETE' });
+      } catch (err) {
+        console.error('Gagal menghapus database di backend:', err);
+      }
     }
   };
 
-  const handleDeleteItem = (id: string) => {
+  const handleDeleteItem = async (id: string) => {
     setHistory((prev) => prev.filter((item) => item.id !== id));
+    try {
+      await fetch(`http://localhost:8000/api/reports/${id}`, { method: 'DELETE' });
+    } catch (err) {
+      console.error('Gagal menghapus item dari backend:', err);
+    }
   };
 
   const handleCopySummary = (result: AnalysisResult) => {

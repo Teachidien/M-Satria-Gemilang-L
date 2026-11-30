@@ -346,6 +346,38 @@ def get_saved_reports():
             detail=f"Gagal mengambil database: {str(e)}"
         )
 
+# Endpoint Hapus Semua Riwayat dari Database SQLite
+@app.delete("/api/reports")
+def clear_all_reports():
+    try:
+        conn = sqlite3.connect(DB_FILE)
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM reports")
+        conn.commit()
+        conn.close()
+        return {"status": "ok", "message": "Semua riwayat berhasil dihapus"}
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Gagal mengosongkan database: {str(e)}"
+        )
+
+# Endpoint Hapus Satu Laporan Berdasarkan ID dari SQLite
+@app.delete("/api/reports/{report_id}")
+def delete_single_report(report_id: str):
+    try:
+        conn = sqlite3.connect(DB_FILE)
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM reports WHERE id = ?", (report_id,))
+        conn.commit()
+        conn.close()
+        return {"status": "ok", "message": f"Laporan {report_id} berhasil dihapus"}
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Gagal menghapus laporan: {str(e)}"
+        )
+
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
